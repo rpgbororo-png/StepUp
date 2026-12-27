@@ -1,0 +1,9 @@
+// v2.9: mistake notebook. IDs refer to existing bank entries.
+function notes29(){return data.notes29||(data.notes29={})}
+const answerOld29=answer;answer=function(i){if(selected!==null)return;let id=queue[pos],q=bank[id];if(!q)return;let n=notes29()[id]||{miss:0,right:0,text:''};if(i!==q[3]){n.miss++;n.last=dayKey24();notes29()[id]=n}else if(notes29()[id]){n.right++;notes29()[id]=n}save();answerOld29(i)};
+function noteIds29(){return Object.keys(notes29()).map(Number).filter(i=>bank[i]&&gradeOf.get(i)===grade)}
+function notebook29(){let ids=noteIds29();app.innerHTML=`<header><button class="back" onclick="home()">← 홈</button><b>오답 노트</b></header><div class="panel"><h2>${grades[grade]} · ${ids.length}개</h2><p>일반 학습에서 틀린 문제를 모아 두는 노트예요.</p><button class="wide" ${ids.length?'':'disabled'} onclick="notePractice29()">노트 문제 다시 풀기</button></div>${ids.map(id=>{let q=bank[id],n=notes29()[id];return `<div class="panel"><b>${esc(q[0])} · 오답 ${n.miss}회</b><p>${fmt(q[1])}</p><p>정답: ${fmt(q[2][q[3]])}</p><label>나의 메모<textarea id="note29_${id}" placeholder="틀린 이유를 적어 보세요">${esc(n.text||'')}</textarea></label><button class="wide muted" onclick="saveNote29(${id})">메모 저장</button><button class="wide muted" onclick="removeNote29(${id})">노트에서 삭제</button></div>`}).join('')}`}
+function saveNote29(id){let n=notes29()[id];if(!n)return;n.text=document.querySelector('#note29_'+id).value;save();alert('메모를 저장했어요.')}
+function removeNote29(id){if(confirm('이 문제의 노트와 메모를 삭제할까요?')){delete notes29()[id];save();notebook29()}}
+function notePractice29(){let ids=noteIds29();if(!ids.length)return;mode='오답 노트';queue=ids;pos=0;hearts=3;selected=null;question()}
+const home29=home;home=function(){home29();app.insertAdjacentHTML('afterbegin','<div class="panel"><h2>📝 오답 노트</h2><button class="wide" onclick="notebook29()">오답 노트 열기</button></div>')};
