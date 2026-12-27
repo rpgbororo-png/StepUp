@@ -1,6 +1,6 @@
 {
-  "name": "Borology",
-  "short_name": "Borology",
+  "name":"Borology",
+  "short_name":"Borology",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",

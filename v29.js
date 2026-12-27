@@ -1,4 +1,4 @@
-// v2.9: mistake notebook. IDs refer to existing bank entries.
+// : mistake notebook. IDs refer to existing bank entries.
 function notes29(){return data.notes29||(data.notes29={})}
 const answerOld29=answer;answer=function(i){if(selected!==null)return;let id=queue[pos],q=bank[id];if(!q)return;let n=notes29()[id]||{miss:0,right:0,text:''};if(i!==q[3]){n.miss++;n.last=dayKey24();notes29()[id]=n}else if(notes29()[id]){n.right++;notes29()[id]=n}save();answerOld29(i)};
 function noteIds29(){return Object.keys(notes29()).map(Number).filter(i=>bank[i]&&gradeOf.get(i)===grade)}

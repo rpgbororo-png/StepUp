@@ -1,4 +1,4 @@
-// v3.0: daily study plan and compact home navigation.
+// : daily study plan and compact home navigation.
 function plan30(){let p=data.plan30??={subject:'혼합',count:10,done:{}};p.done??={};return p}
 function planPage30(){let p=plan30(),key=dayKey24(),done=p.done[key]||0;app.innerHTML=`<header><button class="back" onclick="home()">← 홈</button><b>오늘의 학습 계획</b></header><div class="panel"><h2>${grades[grade]} · 오늘 ${done}/${p.count}문제</h2><div class="bar"><i style="width:${Math.min(100,done/p.count*100)}%"></i></div><label>과목<select id="planSub30">${['혼합',...subjects].map(s=>`<option ${p.subject===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label><label>목표 문제 수<select id="planCount30">${[5,10,15,20,30].map(n=>`<option ${p.count===n?'selected':''}>${n}</option>`).join('')}</select></label><button class="wide muted" onclick="savePlan30()">계획 저장</button><button class="wide" onclick="startPlan30()">계획 학습 시작</button></div><p class="small">현재 선택한 학년의 문제를 사용해요. 계획 학습에서 푼 문제만 집계해요.</p>`}
 function savePlan30(){let p=plan30();p.subject=document.querySelector('#planSub30').value;p.count=Number(document.querySelector('#planCount30').value);save();planPage30()}

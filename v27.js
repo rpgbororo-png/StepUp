@@ -1,5 +1,5 @@
-// v2.7: targeted review of unresolved mistakes for the selected grade.
+// : targeted review of unresolved mistakes for the selected grade.
 function weakIds27(){return (data.wrong||[]).filter(i=>bank[i]&&gradeOf.get(i)===grade)}
 function reviewPage27(){let ids=weakIds27(),groups=subjects.map(s=>({s,n:ids.filter(i=>bank[i][0]===s).length}));app.innerHTML=`<header><button class="back" onclick="home()">← 홈</button><b>맞춤 오답 복습</b></header><div class="panel"><h2>${grades[grade]} · 오답 ${ids.length}개</h2><p>현재 학년에서 틀린 객관식 문제를 다시 풀어요. 정답을 맞히면 오답 목록에서 빠져요.</p><button class="wide" ${ids.length?'':'disabled'} onclick="reviewStart27('혼합')">전체 오답 복습</button></div>${groups.map(({s,n})=>`<div class="panel"><b>${esc(s)}</b><p>${n}개</p><button class="wide muted" ${n?'':'disabled'} onclick="reviewStart27('${s}')">${esc(s)} 복습</button></div>`).join('')}<p class="small">직접 만든 문제와 기본 문제 중 현재 오답 목록에 있는 문제만 포함해요.</p>`}
 function reviewStart27(s){let ids=weakIds27().filter(i=>s==='혼합'||bank[i][0]===s);if(!ids.length)return;for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}mode='맞춤 오답';queue=ids;pos=0;hearts=3;selected=null;question()}
-const home27=home;home=function(){home27();app.insertAdjacentHTML('afterbegin','<div class="panel"><h2>🎯 v2.7 맞춤 복습</h2><button class="wide" onclick="reviewPage27()">과목별 오답 복습</button></div>')};
+const home27=home;home=function(){home27();app.insertAdjacentHTML('afterbegin','<div class="panel"><h2>🎯 맞춤 복습</h2><button class="wide" onclick="reviewPage27()">과목별 오답 복습</button></div>')};
